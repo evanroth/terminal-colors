@@ -6,9 +6,11 @@
 
 Version 1.1.0 · [Changelog](CHANGELOG.md)
 
-Every new terminal window or tab (macOS Terminal, iTerm2, or a Linux terminal) gets a random [HTML color name](https://www.w3schools.com/tags/ref_colornames.asp) as its background, from AliceBlue to YellowGreen. The text color is set so it stays readable, the color's name is printed in big letters at the top of the window, and it shows in the window title. When you have five sessions open at once you can tell them apart at a glance, and refer to them by name: "the Tomato one."
+“Terminal Colors” works by generating a random background color from the list of [officially named HTML colors](https://www.w3schools.com/tags/ref_colornames.asp) every time you open a new terminal window. This makes it easier to keep track of different projects in different terminals, and sometimes results in pleasing compositions.
 
-No more making a new Terminal profile by hand each time.
+In addition to using this script, you are also invited to participate in this project by sending me photos (or screen captures) of your desktop at moments when the colored terminal windows happen to make nice compositions. Please send your images to [studio@evan-roth.com](mailto:studio@evan-roth.com?subject=Terminal%20Colors%20desktop) and let me know if and how you would like to be credited (e.g. name and URL). Also, feel free to blur the contents of the screen if you don’t want them shared (we’re just here for the colors). Photos will be displayed in the [gallery on the website](https://terminalcolors.evan-roth.com/).
+
+Terminal Colors works in Apple’s Terminal (and iTerm2) as well as on Linux.
 
 ## Install
 
