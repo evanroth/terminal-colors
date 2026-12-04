@@ -2,6 +2,10 @@
 
 To upgrade, see [Upgrade](README.md#upgrade) in the README.
 
+## 1.2.0 (2026-12-04)
+
+- `newcolor NAME` switches to a color by name, e.g. `newcolor tomato` or `newcolor light sea green` (any case, spaces optional). An unknown name changes nothing; a partial one lists the colors that contain it.
+
 ## 1.1.0 (2026-11-17)
 
 - Linux support: GNOME Terminal, Konsole, kitty, Alacritty, WezTerm, xterm and other terminals that understand the OSC 10/11 color sequences.

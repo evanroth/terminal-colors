@@ -6,11 +6,12 @@
 #
 # https://github.com/evanroth/terminal-colors
 # Evan Roth, public domain (CC0)
-# Version 1.1.0 (check yours with: echo $TERMINAL_COLORS_VERSION)
+# Version 1.2.0 (check yours with: echo $TERMINAL_COLORS_VERSION)
 #
 # Install: source this file from ~/.zshrc or ~/.bashrc
 # Commands:
 #   newcolor     pick another random color for this window
+#   newcolor NAME  switch to that color, e.g. newcolor tomato
 #   whatcolor    print this window's color name
 #   upgradecolors  download the latest version over this file
 # New windows also print their color's name in big letters; set
@@ -28,7 +29,7 @@ if [ -n "$BASH_VERSION" ] && [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
   return 0
 fi
 
-typeset -g TERMINAL_COLORS_VERSION=1.1.0
+typeset -g TERMINAL_COLORS_VERSION=1.2.0
 if [ -n "$ZSH_VERSION" ]; then   # this file, for upgradecolors
   typeset -g TERMINAL_COLORS_FILE=${${(%):-%x}:A}
 else
@@ -411,12 +412,33 @@ if _terminal_colors_enabled; then
     end tell" >/dev/null 2>&1 & )
   }
 
+  # newcolor [-q] [NAME]: a random color, or the named one. Names match in
+  # any case, with or without spaces ("light sea green" = LightSeaGreen).
   newcolor() {
     [ -z "$ZSH_VERSION" ] || emulate -L ksh
-    local quiet=$1
-    set -- ${TERMINAL_COLORS[RANDOM % ${#TERMINAL_COLORS[@]}]}
+    local quiet= entry matches=
+    local -l want name   # -l: lowercase whatever is assigned
+    [ "$1" = -q ] && { quiet=1; shift; }
+    want="$*"
+    want=${want//[ _-]/}
+    if [ -z "$want" ]; then
+      entry=${TERMINAL_COLORS[RANDOM % ${#TERMINAL_COLORS[@]}]}
+    else
+      for entry in "${TERMINAL_COLORS[@]}"; do
+        name=${entry%% *}
+        [ "$name" = "$want" ] && break
+        case $name in *"$want"*) matches+=" ${entry%% *}" ;; esac
+        entry=
+      done
+      if [ -z "$entry" ]; then
+        echo "newcolor: no color named \"$*\"" >&2
+        [ -z "$matches" ] || echo "Did you mean:$matches" >&2
+        return 1
+      fi
+    fi
+    set -- $entry
     _terminal_colors_apply "$1" "$2" "$3"
-    [ "$quiet" = -q ] || echo "$TERMINAL_COLOR_NAME"
+    [ -n "$quiet" ] || echo "$TERMINAL_COLOR_NAME"
   }
 
   whatcolor() { echo "$TERMINAL_COLOR_NAME"; }

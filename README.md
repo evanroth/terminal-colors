@@ -4,7 +4,7 @@
 
 [Visit the Terminal Colors website.](https://terminalcolors.evan-roth.com/)
 
-Version 1.1.0 · [Changelog](CHANGELOG.md)
+Version 1.2.0 · [Changelog](CHANGELOG.md)
 
 “Terminal Colors” works by generating a random background color from the list of [officially named HTML colors](https://www.w3schools.com/tags/ref_colornames.asp) every time you open a new terminal window. This makes it easier to keep track of different projects in different terminals, and sometimes results in pleasing compositions.
 
@@ -55,6 +55,7 @@ To see which version you have, run `echo $TERMINAL_COLORS_VERSION` (versions bef
 ## Commands
 
 - `newcolor`: don't like the color you got? Roll again.
+- `newcolor tomato`: switch to a color by name. Any case works, with or without spaces (`newcolor light sea green`). A partial name lists the colors that contain it (`newcolor sea`).
 - `whatcolor`: print this window's color name.
 - `upgradecolors`: upgrade to the latest version.
 
